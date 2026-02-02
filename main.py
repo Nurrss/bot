@@ -1,6 +1,6 @@
 import asyncio
 import os
-from dotenv import load_dotenv
+
 
 from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
@@ -37,9 +37,9 @@ from stats.monthly import build_monthly_report
 
 
 async def main():
-    load_dotenv()
+    
 
-    token = os.getenv("BOT_TOKEN")
+    token = os.environ("BOT_TOKEN")
     if not token:
         raise RuntimeError("BOT_TOKEN not set")
 
